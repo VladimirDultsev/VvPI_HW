@@ -1,26 +1,31 @@
 import React from 'react';
-import logo from './logo.svg';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import './App.css';
+import { RestaurantsLayout } from "./Layouts/RestaurantsLayout/RestaurantsLayout";
+import { RestaurantsListPage } from "./Pages/RestaurantsListPage/RestaurantsListPage";
+import { MainPage } from "./Pages/MainPage/MainPage";
+import { Restaurant } from "./Components/Restaurant/Restaurant";
+import { MenuPage } from "./Pages/MenuPage/MenuPage";
+import { ReviewsPage } from "./Pages/ReviewsPage/ReviewsPage";
+import {ThemeLayout} from "./Layouts/ThemeContext/ThemeContext";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    return (
+        <ThemeLayout>
+            <BrowserRouter>
+                <Routes>
+                    <Route index element={<MainPage />} />
+                    <Route path='/restaurants' element={<RestaurantsLayout />}>
+                        <Route index element={<RestaurantsListPage />} />
+                        <Route path=":id" element={<Restaurant />}>
+                            <Route path="menu" element={<MenuPage />} />
+                            <Route path="reviews" element={<ReviewsPage />} />
+                        </Route>
+                    </Route>
+                </Routes>
+            </BrowserRouter>
+        </ThemeLayout>
+    );
 }
 
 export default App;
