@@ -1,6 +1,6 @@
 import React from "react";
 import { useParams, Link, Outlet, useOutletContext } from "react-router-dom";
-import { IRestaurant } from "./types";
+import { IRestaurant } from "../../Types/types";
 
 interface OutletContextType {
     restaurants: IRestaurant[] | null;

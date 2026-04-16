@@ -1,13 +1,13 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import './App.css';
-import { Layout } from "./Layout";
-import { RestaurantsList } from "./RestaurantsList";
-import { MainPage } from "./MainPage";
-import { Restaurant } from "./Restaurant";
-import { Menu } from "./Menu";
-import { Reviews } from "./Reviews";
-import {ThemeLayout} from "./ThemeContext";
+import { RestaurantsLayout } from "./Layouts/RestaurantsLayout/RestaurantsLayout";
+import { RestaurantsListPage } from "./Pages/RestaurantsListPage/RestaurantsListPage";
+import { MainPage } from "./Pages/MainPage/MainPage";
+import { Restaurant } from "./Components/Restaurant/Restaurant";
+import { MenuPage } from "./Pages/MenuPage/MenuPage";
+import { ReviewsPage } from "./Pages/ReviewsPage/ReviewsPage";
+import {ThemeLayout} from "./Layouts/ThemeContext/ThemeContext";
 
 function App() {
     return (
@@ -15,11 +15,11 @@ function App() {
             <BrowserRouter>
                 <Routes>
                     <Route index element={<MainPage />} />
-                    <Route path='/restaurants' element={<Layout />}>
-                        <Route index element={<RestaurantsList />} />
+                    <Route path='/restaurants' element={<RestaurantsLayout />}>
+                        <Route index element={<RestaurantsListPage />} />
                         <Route path=":id" element={<Restaurant />}>
-                            <Route path="menu" element={<Menu />} />
-                            <Route path="reviews" element={<Reviews />} />
+                            <Route path="menu" element={<MenuPage />} />
+                            <Route path="reviews" element={<ReviewsPage />} />
                         </Route>
                     </Route>
                 </Routes>

@@ -1,6 +1,7 @@
 import React from 'react';
-import {IRestaurant} from './types'
+import {IRestaurant} from '../../Types/types'
 import {Link} from "react-router-dom"
+import styles from "./RestaurantPreview.module.css"
 
 interface RestaurantProps{
     restaurant: IRestaurant | null;
@@ -10,15 +11,13 @@ interface RestaurantProps{
 export function RestaurantPreview({restaurant, onSelect}: RestaurantProps) {
 
     const handleClick = () => {
-        if (onSelect) {
-            onSelect();
-        }
+        onSelect?.()
     };
 
     return(
-        restaurant &&
-        <div className={"restaurantContainer"}>
-            <h3 className={"restaurantName"}>{restaurant.name}</h3>
+        restaurant !== null?
+        <div className={styles.restaurantContainer}>
+            <h3 className={styles.restaurantName}>{restaurant.name}</h3>
             <Link
                 to={`/restaurants/${restaurant.id}`}
                 className={"selectLink"}
@@ -26,6 +25,6 @@ export function RestaurantPreview({restaurant, onSelect}: RestaurantProps) {
                 state={{restaurant}}>
                 Выбрать
             </Link>
-        </div>
+        </div> : null
     )
 }

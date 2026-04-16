@@ -1,7 +1,8 @@
 import React from "react";
 import { useOutletContext, Link } from "react-router-dom";
-import { IRestaurant } from "./types";
-import { RestaurantPreview } from "./restaurantPreview";
+import { IRestaurant } from "../../Types/types";
+import { RestaurantPreview } from "../../Components/RestaurantPreview/RestaurantPreview";
+import styles from "./RestaurantsListPage.module.css"
 
 interface OutletContextType {
     restaurants: IRestaurant[] | null;
@@ -9,11 +10,11 @@ interface OutletContextType {
     setSelectedRestaurant: (restaurant: IRestaurant | null) => void;
 }
 
-export function RestaurantsList() {
+export function RestaurantsListPage() {
     const { restaurants, setSelectedRestaurant } = useOutletContext<OutletContextType>();
 
     return (
-        <div className="RestaurantsListContainer">
+        <div className={styles.RestaurantsListContainer}>
             {restaurants && restaurants.map((restaurant) => (
                 <div key={restaurant.id} id={restaurant.id}>
                     <RestaurantPreview
@@ -22,7 +23,7 @@ export function RestaurantsList() {
                     />
                 </div>
             ))}
-            <Link to={'/'} className="goToMain">На главную</Link>
+            <Link to={'/'} className={styles.goToMain}>На главную</Link>
         </div>
     );
 }

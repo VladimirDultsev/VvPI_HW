@@ -30,5 +30,5 @@ export interface IAction{
 }
 
 export interface IState{
-    currPrice: number
+    currentPrice: number
 }

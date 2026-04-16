@@ -1,6 +1,7 @@
 import React, {useState, Dispatch} from "react";
-import {IDish} from "./types";
-import {IAction, IState, type} from "./types";
+import {IDish} from "../../Types/types";
+import {IAction, IState, type} from "../../Types/types";
+import styles from "./Dish.module.css"
 
 interface DishProps {
     dish: IDish,
@@ -8,28 +9,28 @@ interface DishProps {
 }
 
 export function Dish({dish, dispatch}: DishProps) {
-    const [cnt, setCnt] = useState(0);
-    const handlePlus = ()=>{
-        if(cnt < 5){
-            setCnt(cnt + 1);
+    const [count, setCount] = useState(0);
+    const handlePlus = () => {
+        if(count < 5){
+            setCount(count + 1);
             dispatch({type: type.plus, price: dish.price});
         }
     }
-    const handleMinus = ()=>{
-        if(cnt > 0){
-            setCnt(cnt - 1);
+    const handleMinus = () => {
+        if(count > 0){
+            setCount(count - 1);
             dispatch({type: type.minus, price: dish.price});
         }
     }
 
     return(
-        <div className="dish">
+        <div className={styles.dish}>
             <h3>{dish.name}</h3>
             <p>Цена: {dish.price} Р</p>
             <p>Ингредиенты: {dish.ingredients.join(', ')}</p>
-            <div className="plusMinusContainer">
+            <div className={styles.plusMinusContainer}>
                 <button onClick={handleMinus}>-</button>
-                <p>{cnt}</p>
+                <p>{count}</p>
                 <button onClick={handlePlus}>+</button>
             </div>
         </div>

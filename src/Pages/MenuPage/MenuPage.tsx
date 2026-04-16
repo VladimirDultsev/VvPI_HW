@@ -1,30 +1,31 @@
 import React, {useEffect, useReducer, useState} from "react";
 import { useOutletContext, useParams, Link } from "react-router-dom";
-import { Dish } from "./Dish";
-import {IAction, IState, type, IRestaurant} from "./types";
+import { Dish } from "../../Components/Dish/Dish";
+import {IAction, IState, type, IRestaurant} from "../../Types/types";
+import styles from "./MenuPage.module.css";
 
 function reducer(state: IState, action: IAction){
     switch (action.type) {
         case type.plus:
             return {
-                currPrice: state.currPrice + action.price,
+                currentPrice: state.currentPrice + action.price,
             }
         case type.minus:
             return {
-                currPrice: state.currPrice - action.price,
+                currentPrice: state.currentPrice - action.price,
             }
-        default: throw new Error();
+        default: throw new Error("Неизвестный тип action");
     }
 }
 
-export function Menu() {
+export function MenuPage() {
     const { id } = useParams();
     const { restaurant } = useOutletContext<{ restaurant: IRestaurant }>();
-    const [state, dispatch] = useReducer(reducer, {currPrice: 0})
+    const [state, dispatch] = useReducer(reducer, {currentPrice: 0})
 
     if (!restaurant?.menu || restaurant?.menu.length === 0) {
         return (
-            <div className="menuNotFoundContainer">
+            <div className={styles.menuNotFoundContainer}>
                 <h1>Меню пока пусто</h1>
                 <Link to={`/restaurants/${id}/`}>Вернуться к ресторану</Link>
             </div>
@@ -32,15 +33,15 @@ export function Menu() {
     }
 
     return (
-        <div className="menuContainer">
+        <div className={styles.menuContainer}>
             <h2>Меню</h2>
-            <div className="dishes">
+            <div className={styles.dishes}>
                 {restaurant?.menu.map((dish) => (
                     <Dish key={dish.id} dish={dish} dispatch={dispatch}/>
                 ))}
             </div>
-            <h3>Цена текущей корзины: {state.currPrice} Р</h3>
-            <Link to={`/restaurants/${id}/`} className="goToRestaurant">Вернуться к ресторану</Link>
+            <h3>Цена текущей корзины: {state.currentPrice} Р</h3>
+            <Link to={`/restaurants/${id}/`} className={styles.goToRestaurant}>Вернуться к ресторану</Link>
         </div>
     );
 }

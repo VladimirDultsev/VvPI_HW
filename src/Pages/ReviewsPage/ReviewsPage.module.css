@@ -1,0 +1,28 @@
+.reviewsContainer {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.goToRestaurant{
+    padding: 8px 16px;
+    background-color: var(--accent-gray);
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.ReviewsLink {
+    background-color: var(--accent-yellow);
+    color: var(--text-primary);
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
